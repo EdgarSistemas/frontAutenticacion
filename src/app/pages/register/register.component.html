@@ -1,0 +1,96 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Registro de Usuario</h4>
+        </div>
+        <div class="card-body">
+          <!-- Añade #registerForm="ngForm" al form -->
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            <!-- Mensaje de error -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <!-- Nombre Completo -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Nombre Completo</label>
+              <!-- Asegúrate que cada input tenga name y ngModel -->
+              <input type="text" class="form-control" id="fullName" 
+                     [(ngModel)]="registerData.fullName" name="fullName"
+                     required minlength="3">
+              <div *ngIf="registerForm.controls['fullName']?.invalid && 
+                         (registerForm.controls['fullName']?.dirty || registerForm.controls['fullName']?.touched)"
+                   class="text-danger">
+                <small *ngIf="registerForm.controls['fullName']?.errors?.['required']">
+                  El nombre es requerido
+                </small>
+                <small *ngIf="registerForm.controls['fullName']?.errors?.['minlength']">
+                  Mínimo 3 caracteres
+                </small>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" 
+                     [(ngModel)]="registerData.email" name="email"
+                     required email>
+              <div *ngIf="registerForm.controls['email']?.invalid && 
+                         (registerForm.controls['email']?.dirty || registerForm.controls['email']?.touched)"
+                   class="text-danger">
+                <small *ngIf="registerForm.controls['email']?.errors?.['required']">
+                  El email es requerido
+                </small>
+                <small *ngIf="registerForm.controls['email']?.errors?.['email']">
+                  Ingrese un email válido
+                </small>
+              </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="password" 
+                     [(ngModel)]="registerData.password" name="password"
+                     required minlength="6">
+              <div *ngIf="registerForm.controls['password']?.invalid && 
+                         (registerForm.controls['password']?.dirty || registerForm.controls['password']?.touched)"
+                   class="text-danger">
+                <small *ngIf="registerForm.controls['password']?.errors?.['required']">
+                  La contraseña es requerida
+                </small>
+                <small *ngIf="registerForm.controls['password']?.errors?.['minlength']">
+                  Mínimo 6 caracteres
+                </small>
+              </div>
+            </div>
+
+            <!-- Rol (select) -->
+            <div class="mb-3">
+              <label for="rol" class="form-label">Rol</label>
+              <select class="form-select" id="rol" 
+                      [(ngModel)]="registerData.rol" name="rol">
+                <option *ngFor="let role of roles" [value]="role">{{role}}</option>
+              </select>
+            </div>
+
+            <!-- Botón de envío -->
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary" 
+                      [disabled]="registerForm.invalid || isLoading">
+                <span *ngIf="!isLoading">Registrarse</span>
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

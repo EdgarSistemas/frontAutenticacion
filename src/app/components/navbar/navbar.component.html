@@ -1,0 +1,45 @@
+ <header id="header" class="header d-flex align-items-center" style="background-color: black;">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" >
+        <h1 class="sitename">AUTENTICACIÓN</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <!-- LINKS CLIENTE CUANDO ESTE INICIA SESIÓN-->
+          <li class="nav-item" *ngIf="auth.isAuthenticated() && auth.getRol() === 'cliente'">
+            <a class="nav-link" routerLink="/profile">Mi perfil</a>
+          </li>
+        
+
+          <!-- LINKS ADMIN CUANDO ESTE INICIA SESIÓN -->
+
+          <li class="nav-item" *ngIf="auth.isAuthenticated() && auth.getRol() === 'admin'">
+            <a class="nav-link" routerLink="/register">Registro</a>
+          </li>
+          <li class="nav-item" *ngIf="auth.isAuthenticated() && auth.getRol() === 'admin'">
+            <a class="nav-link" routerLink="/users">Usuarios</a>
+          </li>
+          <li class="nav-item" *ngIf="auth.isAuthenticated() && auth.getRol() === 'admin'">
+            <a class="nav-link" routerLink="/roles">Roles</a>
+          </li>
+         <li class="nav-item" *ngIf="auth.isAuthenticated() && auth.getRol() === 'admin'">
+            <a class="nav-link" routerLink="/profile">Mi perfil</a>
+          </li>
+
+
+          <!-- INICIO Y CERRAR SESIÓN DEPENDE SI ESTÁ AUTENTEICADO O NO -->
+
+          <li class="nav-item" *ngIf="!auth.isAuthenticated()">
+            <a class="nav-link" routerLink="/login">Iniciar sesión</a>
+          </li>
+          <li class="nav-item" *ngIf="auth.isAuthenticated()">
+            <a class="nav-link" (click)="logout()">Cerrar sesión</a>
+          </li>
+          
+        </ul>
+      </nav>
+
+    </div>
+  </header>

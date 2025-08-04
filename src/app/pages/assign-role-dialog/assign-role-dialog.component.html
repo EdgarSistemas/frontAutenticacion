@@ -1,0 +1,35 @@
+<!-- assign-role-dialog.component.html -->
+<h2 mat-dialog-title>Asignar Rol a Usuario</h2>
+
+<mat-dialog-content>
+  <div class="mb-3">
+    <label class="form-label">Usuario</label>
+    <select class="form-select" [(ngModel)]="selectedUserId">
+      <option value="">Seleccionar usuario</option>
+      <option *ngFor="let user of users" [value]="user.id">
+        {{ user.fullName }} ({{ user.email }})
+      </option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Rol</label>
+    <select class="form-select" [(ngModel)]="selectedRoleId">
+      <option value="">Seleccionar rol</option>
+      <option *ngFor="let role of data.roles" [value]="role.id">
+        {{ role.name }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="errorMessage" class="text-danger mt-2">{{ errorMessage }}</div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button color="primary" 
+          (click)="assignRole()" [disabled]="isLoading || !selectedUserId || !selectedRoleId">
+    <span *ngIf="!isLoading">Asignar</span>
+    <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
+  </button>
+</mat-dialog-actions>

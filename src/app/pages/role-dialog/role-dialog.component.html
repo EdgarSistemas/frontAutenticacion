@@ -1,0 +1,19 @@
+<!-- role-dialog.component.html -->
+<h2 mat-dialog-title>Crear Nuevo Rol</h2>
+
+<mat-dialog-content>
+  <div class="mb-3">
+    <label for="roleName" class="form-label">Nombre del Rol</label>
+    <input type="text" class="form-control" id="roleName" [(ngModel)]="roleName">
+    <div *ngIf="errorMessage" class="text-danger mt-2">{{ errorMessage }}</div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button color="primary" 
+          (click)="createRole()" [disabled]="isLoading">
+    <span *ngIf="!isLoading">Crear</span>
+    <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
+  </button>
+</mat-dialog-actions>

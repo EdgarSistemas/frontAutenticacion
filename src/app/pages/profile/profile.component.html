@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h4>Mi Perfil</h4>
+    </div>
+    
+    <div *ngIf="isLoading" class="card-body text-center">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Cargando información del usuario...</p>
+    </div>
+
+    <div *ngIf="!isLoading && userDetails" class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-2 font-weight-bold">Nombre:</div>
+        <div class="col-md-10">{{ userDetails.fullName }}</div>
+      </div>
+      
+      <div class="row mb-3">
+        <div class="col-md-2 font-weight-bold">Email:</div>
+        <div class="col-md-10">{{ userDetails.email }}</div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-2 font-weight-bold">Rol:</div>
+        <div class="col-md-10">
+          <!-- Cambiado a mostrar directamente el rol (string) -->
+          <span class="badge bg-secondary">{{ userDetails.rol }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && !userDetails" class="card-body">
+      <div class="alert alert-warning">
+        {{ error || 'No se encontró información del usuario' }}
+      </div>
+    </div>
+  </div>
+</div>

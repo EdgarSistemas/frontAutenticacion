@@ -1,0 +1,42 @@
+<!-- roles.component.html -->
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestión de Roles</h2>
+    <div>
+      <button class="btn btn-primary me-2" (click)="openCreateRoleDialog()">
+        Crear Rol
+      </button>
+    </div>
+  </div>
+
+  <!-- CORRECCIÓN: Cambiar *ngff por *ngIf -->
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- CORRECCIÓN: Cambiar *ngff por *ngIf -->
+  <div *ngIf="!isLoading">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Usuarios</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let role of roles">
+          <td>{{ role.name }}</td>
+          <td>{{ role.totalUsers }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="deleteRole(role.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

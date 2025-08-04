@@ -1,0 +1,6 @@
+/* Este archivo es opcional para ajustes visuales */
+:host {
+  display: block;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
